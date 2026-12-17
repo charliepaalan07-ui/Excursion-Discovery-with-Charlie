@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excursion Discovery with Charlie | Port Barton Island Tours</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              navy: '#0F2942',      /* Deep Navy Ocean */
+              primary: '#0284C7',   /* Vibrant Tropical Blue */
+              hover: '#0369A1',     /* Deeper Tropical Blue */
+              cyan: '#0EA5E9',      /* Sky Cyan */
+              tint: '#E0F2FE',      /* Soft Coastal Tint */
+              soft: '#F0F9FF',      /* Ultra-light Ice Blue */
+              border: '#BAE6FD',    /* Crisp Coastal Border */
+              slate: '#475569',     /* Clean Slate Text */
+            }
+          },
+          fontFamily: {
+            display: ['"Montserrat"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 15px 40px -12px rgba(15, 41, 66, 0.10)',
+            'card': '0 12px 30px -10px rgba(15, 41, 66, 0.08)',
+            'ocean-glow': '0 10px 25px -5px rgba(2, 132, 199, 0.42)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0F2942;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Montserrat', system-ui, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ============================================================
+       FORCED PHONE PREVIEW MODE (iPhone-style Frame on Desktop)
+       ============================================================ */
+    body.force-phone-preview {
+      background: linear-gradient(135deg, #081828 0%, #0F2942 100%);
+      padding: 20px 12px 88px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    body.force-phone-preview #app-shell {
+      width: 392px;
+      max-width: 100%;
+      height: 812px;
+      background: #FFFFFF;
+      border-radius: 44px;
+      border: 10px solid #071422;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.14);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Phone View specific layout overrides */
+    body.force-phone-preview .hero-title { font-size: 2.05rem !important; line-height: 1.15 !important; text-align: center !important; }
+    body.force-phone-preview .hero-align { text-align: center !important; align-items: center !important; }
+    body.force-phone-preview .gallery-grid { grid-template-columns: 1fr !important; }
+    body.force-phone-preview .main-split-grid { grid-template-columns: 1fr !important; }
+    body.force-phone-preview .plans-grid { grid-template-columns: 1fr !important; }
+    body.force-phone-preview .inclusion-box { width: 100% !important; }
+    body.force-phone-preview .sticky-booking-box { position: static !important; }
+    body.force-phone-preview .sticky-mobile-bar { position: sticky !important; bottom: 0 !important; display: flex !important; }
+
+    /* ============================================================
+       FORCED PC PREVIEW MODE
+       ============================================================ */
+    body.force-pc-preview #app-shell { min-width: 1140px; }
+    body.force-pc-preview .sticky-mobile-bar { display: none !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-ocean-primary selection:text-white">
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="relative w-full bg-white">
+
+    <!-- =========================================================
+         1. MINIMALIST HEADER
+         ONLY Brand Logo/Title on Left + "Book Tour" Button on Right
+         ========================================================= -->
+    <header class="absolute top-0 left-0 right-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 md:h-24 flex items-center justify-between gap-3">
+        <!-- Brand Logo / Title -->
+        <a href="#top" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-ocean-primary border-2 border-white/35 text-white flex items-center justify-center shrink-0 shadow-ocean-glow">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <div class="truncate">
+            <span class="font-heading font-extrabold tracking-tight text-white text-sm sm:text-base md:text-lg block truncate drop-shadow">
+              Excursion Discovery with Charlie
+            </span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-sky-200 font-bold block truncate">
+              Port Barton, Palawan
+            </span>
+          </div>
+        </a>
+
+       
+      </div>
+    </header>
+
+    <!-- =========================================================
+         2. HERO SECTION (TOP MAIN IMAGE)
+         Controlled by HERO_MAIN_IMAGE at the top of <script>
+         ========================================================= -->
+    <section id="top" class="relative min-h-[540px] md:min-h-[630px] flex items-center pt-28 pb-16 md:py-28 overflow-hidden">
+      <!-- Top Main Hero Photo -->
+      <img
+        id="hero-main-img"
+        src=""
+        onerror="this.src='https://placehold.co/1920x1080/0F2942/FFFFFF?text=Excursion+Discovery+with+Charlie'"
+        alt="Excursion Discovery with Charlie Port Barton"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <!-- Rich Ocean Blue & Deep Navy Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0F2942]/92 via-[#0F2942]/74 to-[#0284C7]/42"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0F2942]/80 via-transparent to-[#0F2942]/45"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full">
+        <div class="hero-align max-w-2xl flex flex-col items-center md:items-start text-center md:text-left">
+          <!-- Pill Badge -->
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-sky-300/35 text-white text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-ocean-cyan"></span>
+            PORT BARTON, PALAWAN • ISLAND HOPPING
+          </span>
+
+          <!-- Headline -->
+          <h1 class="hero-title font-heading text-3xl sm:text-5xl md:text-6xl font-black text-white leading-[1.12] tracking-tight mb-4">
+            Excursion Discovery with Charlie
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-sky-100 text-sm sm:text-lg md:text-xl font-medium leading-relaxed max-w-xl mb-8">
+            Book Your Budget Island Hopping Trip in Paradise — swim with sea turtles, explore powdery white sandbars, snorkel vibrant coral gardens, and enjoy fresh seafood island feasts.
+          </p>
+
+          <!-- Primary CTA Button -->
+          <a
+            href="#book-section"
+            class="w-full sm:w-auto px-9 py-4 rounded-full bg-ocean-primary hover:bg-ocean-hover text-white font-heading font-extrabold text-sm md:text-base shadow-ocean-glow border border-sky-200/35 transition transform hover:-translate-y-0.5 inline-flex items-center justify-center gap-2.5"
+          >
+            <span>Book Tour</span>
+            <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. DESTINATIONS GALLERY (LEFT-TO-RIGHT MULTI-IMAGE SLIDER PER ISLAND)
+         PC View: 3-Column Grid of Island Cards
+         Phone View: Clean Vertical Stack of Wide Touch-Friendly Island Cards
+         Each island card has its own horizontal left-to-right image slider!
+         ========================================================= -->
+    <section id="destinations-gallery" class="py-14 md:py-20 bg-ocean-soft border-b border-ocean-border/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-ocean-tint text-ocean-primary border border-ocean-border text-[11px] md:text-xs font-extrabold uppercase tracking-[0.16em] mb-3">
+            ISLAND STOPS & HIGHLIGHTS
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-ocean-navy tracking-tight">
+            Destinations Gallery
+          </h2>
+          <p class="text-ocean-slate text-sm md:text-base mt-2.5 font-medium">
+            Swipe or slide left to right to explore every island stop
+          </p>
+        </div>
+
+        <!-- Island Cards Grid (1 col on Phone View, 3 cols on PC View) -->
+        <div id="destinations-grid" class="gallery-grid grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7">
+          <!-- Dynamically populated from DESTINATIONS_GALLERY -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. AVAILABLE TOUR PLANS, UNIFORM INCLUSIONS & DIRECT BOOKING
+         ========================================================= -->
+    <section id="book-section" class="py-14 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+        <div class="main-split-grid grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- =====================================================
+               LEFT COLUMN (7 Cols on PC):
+               1. Available Tour Plans (Sharing Tour & Private Tour)
+               2. Uniform Inclusions Boxes (All 7 boxes identical size!)
+               ===================================================== -->
+          <div class="lg:col-span-7 space-y-10">
+
+            <!-- A. AVAILABLE TOUR PLANS -->
+            <div>
+              <div class="mb-6">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ocean-tint text-ocean-primary text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2">
+                  TOUR PACKAGES
+                </span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-ocean-navy tracking-tight">
+                  Available Tour Plans
+                </h2>
+                <p class="text-ocean-slate text-sm mt-1.5">
+                  Choose between a budget-friendly group joiner trip or an exclusive private boat for your group.
+                </p>
+              </div>
+
+              <!-- 2 Clean Cards (No "Selected for booking" tags, no calculator) -->
+              <div class="plans-grid grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                <!-- Card 1: Sharing Tour -->
+                <div class="bg-white rounded-[26px] p-5 border border-ocean-border shadow-card flex flex-col justify-between">
+                  <div>
+                    <div class="relative h-48 rounded-[20px] overflow-hidden bg-ocean-tint mb-4">
+                      <img
+                        src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80"
+                        onerror="this.src='https://placehold.co/800x600/E0F2FE/0284C7?text=Sharing+Tour'"
+                        alt="Sharing Tour Port Barton"
+                        class="w-full h-full object-cover"
+                      />
+                      <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-navy/90 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        JOINER / GROUP
+                      </span>
+                    </div>
+
+                    <div class="px-1">
+                      <h3 class="font-heading text-xl font-extrabold text-ocean-navy">Sharing Tour</h3>
+                      <p class="text-2xl font-black text-ocean-primary mt-1">
+                        ₱1,500 <span class="text-xs font-semibold text-ocean-slate">/ person</span>
+                      </p>
+                      <p class="text-xs sm:text-sm text-ocean-slate leading-relaxed mt-3">
+                        Budget-friendly group island hopping adventure. Meet fellow travelers and explore Port Barton's top islands together.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 2: Private Tour -->
+                <div class="bg-white rounded-[26px] p-5 border border-ocean-border shadow-card flex flex-col justify-between">
+                  <div>
+                    <div class="relative h-48 rounded-[20px] overflow-hidden bg-ocean-tint mb-4">
+                      <img
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                        onerror="this.src='https://placehold.co/800x600/E0F2FE/0284C7?text=Private+Tour'"
+                        alt="Private Tour Port Barton"
+                        class="w-full h-full object-cover"
+                      />
+                      <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-primary text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        EXCLUSIVE BOAT
+                      </span>
+                    </div>
+
+                    <div class="px-1">
+                      <h3 class="font-heading text-xl font-extrabold text-ocean-navy">Private Tour</h3>
+                      <p class="text-2xl font-black text-ocean-primary mt-1">
+                        ₱6,500 <span class="text-xs font-semibold text-ocean-slate">for 2 persons</span>
+                      </p>
+                      <p class="text-xs sm:text-sm text-ocean-slate leading-relaxed mt-3">
+                        Exclusive boat for your group. Additional fee of ₱1,500 per person if more than 3 people.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- B. UNIFORM INCLUSIONS BOXES (ALL 7 ITEMS IDENTICAL WIDTH & HEIGHT) -->
+            <div class="bg-ocean-soft rounded-[28px] p-6 sm:p-8 border border-ocean-border">
+              <div class="mb-6">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ocean-primary text-white text-[11px] font-extrabold uppercase tracking-widest">
+                  INCLUSIONS
+                </span>
+                <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-ocean-navy mt-2 tracking-tight">
+                  Everything Included in Your Tour
+                </h3>
+              </div>
+
+              <!-- Centered Flex-Wrap Container so the 7th item ("Boat Transfer") sits centered with the EXACT same width & height as the first 6 -->
+              <div class="flex flex-wrap justify-center gap-3">
+                <div class="inclusion-box w-full sm:w-[calc(50%-0.375rem)] min-h-[68px] px-4 py-3.5 rounded-2xl bg-white border border-ocean-border shadow-sm flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-sm font-bold text-ocean-navy leading-snug">Lunch</span>
+                </div>
+
+                <div class="inclusion-box w-full sm:w-[calc(50%-0.375rem)] min-h-[68px] px-4 py-3.5 rounded-2xl bg-white border border-ocean-border shadow-sm flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-sm font-bold text-ocean-navy leading-snug">Water</span>
+                </div>
+
+                <div class="inclusion-box w-full sm:w-[calc(50%-0.375rem)] min-h-[68px] px-4 py-3.5 rounded-2xl bg-white border border-ocean-border shadow-sm flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-sm font-bold text-ocean-navy leading-snug">Life Jacket</span>
+                </div>
+
+                <div class="inclusion-box w-full sm:w-[calc(50%-0.375rem)] min-h-[68px] px-4 py-3.5 rounded-2xl bg-white border border-ocean-border shadow-sm flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-sm font-bold text-ocean-navy leading-snug">Tour Guide</span>
+                </div>
+
+                <div class="inclusion-box w-full sm:w-[calc(50%-0.375rem)] min-h-[68px] px-4 py-3.5 rounded-2xl bg-white border border-ocean-border shadow-sm flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-sm font-bold text-ocean-navy leading-snug">Island Fee</span>
+                </div>
+
+                <div class="inclusion-box w-full sm:w-[calc(50%-0.375rem)] min-h-[68px] px-4 py-3.5 rounded-2xl bg-white border border-ocean-border shadow-sm flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-sm font-bold text-ocean-navy leading-snug">Free use of Snorkeling &amp; Masks</span>
+                </div>
+
+                <div class="inclusion-box w-full sm:w-[calc(50%-0.375rem)] min-h-[68px] px-4 py-3.5 rounded-2xl bg-white border border-ocean-border shadow-sm flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-primary text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-sm font-bold text-ocean-navy leading-snug">Boat Transfer</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- =====================================================
+               RIGHT COLUMN (5 Cols on PC — Sticky Simple Booking Form)
+               ===================================================== -->
+          <div id="booking-form-card" class="lg:col-span-5 sticky-booking-box lg:sticky lg:top-8 space-y-6">
+            <div class="bg-white rounded-[30px] p-6 sm:p-8 border-2 border-ocean-border shadow-soft">
+              <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-ocean-border/80">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-widest text-ocean-primary">RESERVE YOUR TRIP</span>
+                  <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-ocean-navy tracking-tight">Book Your Tour</h3>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-ocean-tint text-ocean-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                </div>
+              </div>
+
+              <form onsubmit="openChannelChoiceModal(event)" class="space-y-5">
+
+                <!-- 1. Select Package Type -->
+                <div>
+                  <label class="block text-xs font-extrabold uppercase tracking-wider text-ocean-navy mb-2.5">
+                    1. Select Package Type
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="packageType" value="Sharing Tour (₱1,500 / person)" checked class="peer sr-only" />
+                      <div class="p-3.5 rounded-2xl border-2 border-ocean-border bg-ocean-soft peer-checked:border-ocean-primary peer-checked:bg-ocean-tint transition text-center">
+                        <span class="text-xs sm:text-sm font-extrabold text-ocean-navy block">Sharing Tour</span>
+                        <span class="text-[11px] font-bold text-ocean-primary">₱1,500 / person</span>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="packageType" value="Private Tour (₱6,500 for 2 persons)" class="peer sr-only" />
+                      <div class="p-3.5 rounded-2xl border-2 border-ocean-border bg-ocean-soft peer-checked:border-ocean-primary peer-checked:bg-ocean-tint transition text-center">
+                        <span class="text-xs sm:text-sm font-extrabold text-ocean-navy block">Private Tour</span>
+                        <span class="text-[11px] font-bold text-ocean-primary">₱6,500 for 2 persons</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- 2. Preferred Tour Date -->
+                <div>
+                  <label for="booking-date" class="block text-xs font-extrabold uppercase tracking-wider text-ocean-navy mb-2">
+                    2. Preferred Tour Date
+                  </label>
+                  <input
+                    type="date"
+                    id="booking-date"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-ocean-soft border border-ocean-border text-sm font-semibold text-ocean-navy focus:outline-none focus:border-ocean-primary focus:bg-white transition"
+                  />
+                  <p id="date-error-msg" class="hidden text-xs font-bold text-rose-600 mt-1.5">
+                    Pakipili muna ang iyong Preferred Tour Date.
+                  </p>
+                </div>
+
+                <!-- 3. Notes (Optional) -->
+                <div>
+                  <label for="booking-notes" class="block text-xs font-extrabold uppercase tracking-wider text-ocean-navy mb-2">
+                    3. Notes <span class="text-ocean-slate font-medium normal-case">(Optional)</span>
+                  </label>
+                  <textarea
+                    id="booking-notes"
+                    rows="3"
+                    placeholder="E.g., Number of guests, hotel pickup in Port Barton, dietary notes..."
+                    class="w-full px-4 py-3 rounded-2xl bg-ocean-soft border border-ocean-border text-sm text-ocean-navy placeholder:text-ocean-slate/70 focus:outline-none focus:border-ocean-primary focus:bg-white transition"
+                  ></textarea>
+                </div>
+
+                <!-- Primary "Book Tour" Button -->
+                <button
+                  type="submit"
+                  class="w-full py-4 rounded-full bg-ocean-primary hover:bg-ocean-hover text-white font-heading font-extrabold text-sm sm:text-base shadow-ocean-glow transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                  <span>Book Tour</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+
+                <p class="text-[11px] text-center text-ocean-slate leading-relaxed">
+                  Click <strong>Book Tour</strong> to choose between messaging Charlie directly on <strong>WhatsApp</strong> or <strong>Facebook</strong>.
+                </p>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CHARLIE PAALAN DIRECT CONTACT FOOTER
+         ========================================================= -->
+    <footer class="bg-ocean-navy text-white py-12 pb-28 md:pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/15">
+          <div class="text-center md:text-left">
+            <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+              <div class="w-9 h-9 rounded-full bg-ocean-primary flex items-center justify-center text-white">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <span class="font-heading font-extrabold text-lg">Excursion Discovery with Charlie</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sky-200">
+              Book Your Budget Trip • Port Barton, San Vicente, Palawan
+            </p>
+          </div>
+
+          <!-- Facebook & WhatsApp Contact Badges -->
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+            <a
+              id="footer-fb-link"
+              href="https://m.me/charlie.paalan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 flex items-center gap-3 transition"
+            >
+              <span class="w-9 h-9 rounded-full bg-[#1877F2] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+              </span>
+              <div class="text-left">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200 block">Facebook Account</span>
+                <span id="footer-fb-name" class="text-sm font-extrabold text-white">Charlie Paalan</span>
+              </div>
+            </a>
+
+            <a
+              id="footer-wa-link"
+              href="https://wa.me/639661385875"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 flex items-center gap-3 transition"
+            >
+              <span class="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </span>
+              <div class="text-left">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200 block">WhatsApp</span>
+                <span id="footer-wa-number" class="text-sm font-extrabold text-white">+639661385875</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <p class="text-center text-xs text-sky-200/70 pt-6">
+          © 2026 Excursion Discovery with Charlie. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- =========================================================
+         PHONE VIEW ONLY: STICKY BOTTOM "BOOK TOUR" BAR
+         ========================================================= -->
+    <div class="sticky-mobile-bar fixed md:hidden bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-ocean-border px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
+      <div class="min-w-0">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-ocean-primary block">Port Barton Island Tours</span>
+        <span class="text-xs font-extrabold text-ocean-navy truncate block">Sharing ₱1,500 • Private ₱6,500</span>
+      </div>
+      <a
+        href="#booking-form-card"
+        class="px-5 py-2.5 rounded-full bg-ocean-primary hover:bg-ocean-hover text-white font-heading text-xs font-extrabold shadow-ocean-glow shrink-0 flex items-center gap-1.5"
+      >
+        <span>Book Tour</span>
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+
+  </div><!-- END #app-shell -->
+
+  <!-- =========================================================
+       FLOATING VIEWPORT SWITCHER (Auto | PC View | Phone View)
+       ========================================================= -->
+  <div class="fixed bottom-20 md:bottom-5 right-4 z-50 bg-ocean-navy/95 backdrop-blur-md text-white p-1.5 rounded-full shadow-2xl border border-sky-300/20 flex items-center gap-1 text-xs">
+    <button onclick="setViewportMode('auto')" id="view-btn-auto" class="px-3 py-1.5 rounded-full font-bold bg-ocean-primary text-white transition cursor-pointer">
+      Auto
+    </button>
+    <button onclick="setViewportMode('pc')" id="view-btn-pc" class="px-3 py-1.5 rounded-full font-bold text-white/80 hover:text-white transition flex items-center gap-1 cursor-pointer">
+      <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+      <span>PC View</span>
+    </button>
+    <button onclick="setViewportMode('phone')" id="view-btn-phone" class="px-3 py-1.5 rounded-full font-bold text-white/80 hover:text-white transition flex items-center gap-1 cursor-pointer">
+      <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+      <span>Phone View</span>
+    </button>
+  </div>
+
+  <!-- TOAST / CONFIRMATION BANNER -->
+  <div id="toast-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-[80] hidden max-w-[92vw] px-5 py-3.5 rounded-2xl bg-ocean-navy text-white text-xs sm:text-sm font-bold shadow-2xl border border-sky-300/40 text-center"></div>
+
+  <!-- =========================================================
+       MODAL 1: BOOKING CHANNEL MODAL (WHATSAPP OR FACEBOOK)
+       ========================================================= -->
+  <div id="channel-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div onclick="closeChannelModal()" class="absolute inset-0 bg-ocean-navy/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-white rounded-t-[32px] sm:rounded-[32px] shadow-2xl overflow-hidden z-10 max-h-[92vh] overflow-y-auto">
+
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-ocean-navy to-ocean-primary text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-sky-200 font-extrabold block">Direct App Booking</span>
+          <h3 class="font-heading text-xl sm:text-2xl font-extrabold">Send Your Booking</h3>
+        </div>
+        <button onclick="closeChannelModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <p class="text-xs sm:text-sm text-ocean-slate leading-relaxed">
+          Choose where to send your booking to <strong>Charlie Paalan</strong>. The app will open directly with your trip details ready:
+        </p>
+
+        <!-- Formatted Booking Summary -->
+        <div class="p-4 rounded-2xl bg-ocean-soft border border-ocean-border">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-ocean-primary block mb-1.5">
+            Booking Summary
+          </span>
+          <pre id="modal-message-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-ocean-navy font-semibold leading-relaxed"></pre>
+        </div>
+
+        <!-- Clipboard Confirmation Banner (Shown when Facebook is clicked) -->
+        <div id="fb-copied-banner" class="hidden p-3.5 rounded-2xl bg-sky-50 border border-sky-300 text-ocean-navy text-xs font-bold flex items-center gap-2.5">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-ocean-primary shrink-0"></i>
+          <span>Booking details copied! Paste in Charlie's chat once Messenger opens.</span>
+        </div>
+
+        <!-- TWO DIRECT APP ACTION BUTTONS -->
+        <div class="space-y-3">
+          <button
+            type="button"
+            onclick="launchWhatsAppBooking()"
+            class="w-full py-4 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-heading font-extrabold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Book through WhatsApp</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="launchFacebookBooking()"
+            class="w-full py-4 px-5 rounded-2xl bg-[#0084FF] hover:bg-[#0073E6] text-white font-heading font-extrabold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <i data-lucide="message-square" class="w-5 h-5"></i>
+            <span>Book through Facebook</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ISLAND LIGHTBOX MODAL (SLIDE ALL PHOTOS OF THAT ISLAND)
+       ========================================================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div onclick="closeLightbox()" class="absolute inset-0 bg-ocean-navy/92 backdrop-blur-sm"></div>
+    <div class="relative max-w-4xl w-full z-10 flex flex-col items-center">
+      <!-- Top Bar -->
+      <div class="w-full flex items-center justify-between mb-3 px-1">
+        <span id="lightbox-counter" class="text-xs font-extrabold text-sky-200 bg-white/10 px-3.5 py-1.5 rounded-full">1 / 3</span>
+        <button onclick="closeLightbox()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-ocean-primary text-white flex items-center justify-center transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Image + Left/Right Slide Arrows -->
+      <div class="relative w-full flex items-center justify-center">
+        <button
+          onclick="stepLightbox(-1)"
+          aria-label="Previous photo"
+          class="absolute left-2 sm:left-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-ocean-primary text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer"
+        >
+          <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <img
+          id="lightbox-img"
+          src=""
+          alt="Island Stop Photo"
+          class="max-h-[72vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain bg-black/40 border border-white/15"
+        />
+
+        <button
+          onclick="stepLightbox(1)"
+          aria-label="Next photo"
+          class="absolute right-2 sm:right-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-ocean-primary text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer"
+        >
+          <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Caption & Dots -->
+      <div class="mt-4 text-center">
+        <h4 id="lightbox-title" class="font-heading text-lg sm:text-xl font-extrabold text-white"></h4>
+        <p id="lightbox-subtitle" class="text-xs sm:text-sm text-sky-200 mt-0.5"></p>
+        <div id="lightbox-dots" class="flex items-center justify-center gap-1.5 mt-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT CONFIGURATION & SLIDER LOGIC
+       ========================================================= -->
+  <script>
+    /* =====================================================================
+       ★ 1. TOP MAIN HERO IMAGE (EDIT YOUR HERO PHOTO PATH HERE) ★
+       ===================================================================== */
+    const HERO_MAIN_IMAGE = "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1920&q=80";
+
+    /* =====================================================================
+       ★ 2. DESTINATIONS GALLERY (MULTIPLE SLIDING PHOTOS PER ISLAND) ★
+       Pwede kang maglagay ng kahit ilang photos sa loob ng "images: [ ... ]"
+       ng bawat isla. Awtomatiko itong magiging sliding left-to-right!
+       ===================================================================== */
+    const DESTINATIONS_GALLERY = [
+      {
+        title: "Twin Sandbar & German Island",
+        location: "Port Barton Island Hopping",
+        images: [
+          "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        title: "Turtle Sanctuary & Fantastic Reef",
+        location: "Snorkeling & Marine Life Spot",
+        images: [
+          "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1544551763-77ef2d1dce69?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        title: "Inaladelan & Exotic Island Lunch",
+        location: "Beach Picnic & Seafood Feast",
+        images: [
+          "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80"
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       ★ 3. ADMIN CONTACT CONFIG (WHATSAPP & FACEBOOK MESSENGER) ★
+       ===================================================================== */
+    const ADMIN_CONFIG = {
+      whatsappNumber: "639661385875",
+      facebookName: "Charlie Paalan",
+      facebookMessengerUrl: "https://m.me/charlie.paalan"
+    };
+
+    /* =====================================================================
+       END OF CONFIGURATION — APPLICATION LOGIC BELOW
+       ===================================================================== */
+
+    let currentBookingMessage = "";
+    let lightboxIslandIdx = 0;
+    let lightboxPhotoIdx = 0;
+
+    function initPage() {
+      // 1. Set Hero Image
+      document.getElementById("hero-main-img").src = HERO_MAIN_IMAGE;
+
+      // 2. Set Footer Links
+      document.getElementById("footer-fb-link").href = ADMIN_CONFIG.facebookMessengerUrl;
+      document.getElementById("footer-fb-name").textContent = ADMIN_CONFIG.facebookName;
+      document.getElementById("footer-wa-link").href = `https://wa.me/${ADMIN_CONFIG.whatsappNumber}`;
+      document.getElementById("footer-wa-number").textContent = `+${ADMIN_CONFIG.whatsappNumber}`;
+
+      // 3. Default Tomorrow's Date
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById("booking-date").value = tomorrow.toISOString().split("T")[0];
+
+      // 4. Render Multi-Image Sliding Island Cards
+      renderDestinationsGallery();
+      lucide.createIcons();
+    }
+
+    /* =========================================================
+       RENDER DESTINATIONS GALLERY (EACH ISLAND = HORIZONTAL SLIDER)
+       ========================================================= */
+    function renderDestinationsGallery() {
+      const grid = document.getElementById("destinations-grid");
+
+      grid.innerHTML = DESTINATIONS_GALLERY.map((island, islandIdx) => {
+        const totalPhotos = island.images.length;
+
+        const slidesHtml = island.images.map((imgUrl, photoIdx) => `
+          <div
+            onclick="openLightbox(${islandIdx}, ${photoIdx})"
+            class="snap-center shrink-0 w-full h-full relative cursor-pointer"
+          >
+            <img
+              src="${imgUrl}"
+              onerror="this.src='https://placehold.co/800x600/E0F2FE/0284C7?text=Port+Barton+Island'"
+              alt="${escapeHtml(island.title)} - Photo ${photoIdx + 1}"
+              class="w-full h-full object-cover select-none"
+              draggable="false"
+            />
+          </div>
+        `).join("");
+
+        const dotsHtml = island.images.map((_, photoIdx) => `
+          <button
+            type="button"
+            onclick="event.stopPropagation(); goToIslandSlide(${islandIdx}, ${photoIdx})"
+            aria-label="Go to slide ${photoIdx + 1}"
+            class="island-dot-${islandIdx} h-2 rounded-full transition-all cursor-pointer ${photoIdx === 0 ? 'w-5 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'}"
+          ></button>
+        `).join("");
+
+        return `
+          <article class="bg-white rounded-[26px] overflow-hidden border border-ocean-border shadow-card flex flex-col">
+            <!-- Horizontal Left-to-Right Sliding Image Frame -->
+            <div class="relative h-64 sm:h-72 bg-ocean-tint group">
+
+              <!-- Scroll-Snap Track -->
+              <div
+                id="island-slider-${islandIdx}"
+                onscroll="syncIslandSliderDots(${islandIdx})"
+                class="w-full h-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar cursor-grab active:cursor-grabbing"
+              >
+                ${slidesHtml}
+              </div>
+
+              <!-- Subtle Bottom Vignette for Dots Legibility -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ocean-navy/75 via-ocean-navy/25 to-transparent"></div>
+
+              <!-- Photo Counter Badge (Top Right) -->
+              <span
+                id="island-counter-${islandIdx}"
+                class="pointer-events-none absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-ocean-navy/80 backdrop-blur-md text-white text-[11px] font-extrabold tracking-wide border border-white/15"
+              >
+                1 / ${totalPhotos}
+              </span>
+
+              <!-- Left Arrow Button (‹) -->
+              ${totalPhotos > 1 ? `
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); slideIsland(${islandIdx}, -1)"
+                  aria-label="Previous image"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-ocean-primary text-ocean-navy hover:text-white shadow-md flex items-center justify-center transition cursor-pointer"
+                >
+                  <span class="text-xl font-bold leading-none select-none">&lsaquo;</span>
+                </button>
+
+                <!-- Right Arrow Button (›) -->
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); slideIsland(${islandIdx}, 1)"
+                  aria-label="Next image"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-ocean-primary text-ocean-navy hover:text-white shadow-md flex items-center justify-center transition cursor-pointer"
+                >
+                  <span class="text-xl font-bold leading-none select-none">&rsaquo;</span>
+                </button>
+              ` : ''}
+
+              <!-- Clickable Pagination Dots (Bottom Center) -->
+              <div class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+                ${dotsHtml}
+              </div>
+            </div>
+
+            <!-- Island Title & Location Caption -->
+            <div class="p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ocean-primary block truncate">
+                  ${escapeHtml(island.location)}
+                </span>
+                <h3 class="font-heading text-lg font-extrabold text-ocean-navy truncate mt-0.5">
+                  ${escapeHtml(island.title)}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onclick="openLightbox(${islandIdx}, 0)"
+                title="View fullscreen photos"
+                class="w-9 h-9 rounded-full bg-ocean-soft hover:bg-ocean-tint text-ocean-primary flex items-center justify-center shrink-0 transition cursor-pointer"
+              >
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Enable desktop mouse-drag horizontal sliding on each track
+      DESTINATIONS_GALLERY.forEach((_, idx) => enableMouseDragScroll(idx));
+    }
+
+    function slideIsland(islandIdx, direction) {
+      const track = document.getElementById(`island-slider-${islandIdx}`);
+      if (!track) return;
+      const total = DESTINATIONS_GALLERY[islandIdx].images.length;
+      const currentIdx = Math.round(track.scrollLeft / track.clientWidth);
+      const nextIdx = (currentIdx + direction + total) % total;
+      track.scrollTo({ left: nextIdx * track.clientWidth, behavior: "smooth" });
+    }
+
+    function goToIslandSlide(islandIdx, photoIdx) {
+      const track = document.getElementById(`island-slider-${islandIdx}`);
+      if (!track) return;
+      track.scrollTo({ left: photoIdx * track.clientWidth, behavior: "smooth" });
+    }
+
+    function syncIslandSliderDots(islandIdx) {
+      const track = document.getElementById(`island-slider-${islandIdx}`);
+      if (!track || !track.clientWidth) return;
+      const total = DESTINATIONS_GALLERY[islandIdx].images.length;
+      const activeIdx = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+
+      document.querySelectorAll(`.island-dot-${islandIdx}`).forEach((dot, idx) => {
+        dot.className = idx === activeIdx
+          ? `island-dot-${islandIdx} h-2 w-5 rounded-full bg-white transition-all cursor-pointer`
+          : `island-dot-${islandIdx} h-2 w-2 rounded-full bg-white/55 hover:bg-white/85 transition-all cursor-pointer`;
+      });
+
+      const counter = document.getElementById(`island-counter-${islandIdx}`);
+      if (counter) counter.textContent = `${activeIdx + 1} / ${total}`;
+    }
+
+    function enableMouseDragScroll(islandIdx) {
+      const track = document.getElementById(`island-slider-${islandIdx}`);
+      if (!track) return;
+      let isDown = false;
+      let startX = 0;
+      let scrollStart = 0;
+
+      track.addEventListener("mousedown", (e) => {
+        isDown = true;
+        startX = e.pageX - track.offsetLeft;
+        scrollStart = track.scrollLeft;
+      });
+      track.addEventListener("mouseleave", () => { isDown = false; });
+      track.addEventListener("mouseup", () => { isDown = false; });
+      track.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.4;
+        track.scrollLeft = scrollStart - walk;
+      });
+    }
+
+    /* =========================================================
+       FULLSCREEN ISLAND LIGHTBOX MODAL
+       ========================================================= */
+    function openLightbox(islandIdx, photoIdx) {
+      lightboxIslandIdx = islandIdx;
+      lightboxPhotoIdx = photoIdx;
+      updateLightboxView();
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function stepLightbox(delta) {
+      const total = DESTINATIONS_GALLERY[lightboxIslandIdx].images.length;
+      lightboxPhotoIdx = (lightboxPhotoIdx + delta + total) % total;
+      updateLightboxView();
+    }
+
+    function updateLightboxView() {
+      const island = DESTINATIONS_GALLERY[lightboxIslandIdx];
+      const total = island.images.length;
+      document.getElementById("lightbox-img").src = island.images[lightboxPhotoIdx];
+      document.getElementById("lightbox-title").textContent = island.title;
+      document.getElementById("lightbox-subtitle").textContent = island.location;
+      document.getElementById("lightbox-counter").textContent = `${lightboxPhotoIdx + 1} / ${total}`;
+
+      document.getElementById("lightbox-dots").innerHTML = island.images.map((_, idx) => `
+        <button
+          type="button"
+          onclick="lightboxPhotoIdx=${idx}; updateLightboxView()"
+          class="h-2 rounded-full transition-all cursor-pointer ${idx === lightboxPhotoIdx ? 'w-6 bg-ocean-cyan' : 'w-2 bg-white/40'}"
+        ></button>
+      `).join("");
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* =========================================================
+       SIMPLE BOOKING FORM & DIRECT WHATSAPP / FACEBOOK REDIRECT
+       ========================================================= */
+    function openChannelChoiceModal(e) {
+      e.preventDefault();
+
+      const selectedRadio = document.querySelector('input[name="packageType"]:checked');
+      const packageType = selectedRadio ? selectedRadio.value : "Sharing Tour (₱1,500 / person)";
+      const tourDate = document.getElementById("booking-date").value;
+      const notes = document.getElementById("booking-notes").value.trim();
+      const dateErr = document.getElementById("date-error-msg");
+
+      if (!tourDate) {
+        dateErr.classList.remove("hidden");
+        document.getElementById("booking-date").focus();
+        return;
+      }
+      dateErr.classList.add("hidden");
+
+      const lines = [
+        "Hi Charlie! I would like to book a Port Barton Island Tour:",
+        "",
+        `• Package: ${packageType}`,
+        `• Preferred Date: ${tourDate}`
+      ];
+      if (notes) {
+        lines.push(`• Notes: ${notes}`);
+      }
+
+      currentBookingMessage = lines.join("\n");
+      document.getElementById("modal-message-preview").textContent = currentBookingMessage;
+      document.getElementById("fb-copied-banner").classList.add("hidden");
+
+      const modal = document.getElementById("channel-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeChannelModal() {
+      const modal = document.getElementById("channel-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    }
+
+    // 1. Direct to WhatsApp App with pre-filled message
+    function launchWhatsAppBooking() {
+      const encoded = encodeURIComponent(currentBookingMessage);
+      const webUrl = `https://wa.me/${ADMIN_CONFIG.whatsappNumber}?text=${encoded}`;
+
+      if (isMobileDevice()) {
+        window.location.href = `whatsapp://send?phone=${ADMIN_CONFIG.whatsappNumber}&text=${encoded}`;
+        setTimeout(() => {
+          window.open(webUrl, "_blank", "noopener,noreferrer");
+        }, 700);
+      } else {
+        window.open(webUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    // 2. Copy booking message, show confirmation banner, and open Facebook Messenger
+    function launchFacebookBooking() {
+      copyToClipboardSafe(currentBookingMessage);
+      document.getElementById("fb-copied-banner").classList.remove("hidden");
+      showToast("Booking details copied! Paste in Charlie's chat.");
+      lucide.createIcons();
+
+      const encoded = encodeURIComponent(currentBookingMessage);
+      const separator = ADMIN_CONFIG.facebookMessengerUrl.includes("?") ? "&" : "?";
+      const fbWebUrl = `${ADMIN_CONFIG.facebookMessengerUrl}${separator}text=${encoded}`;
+
+      setTimeout(() => {
+        window.open(fbWebUrl, "_blank", "noopener,noreferrer");
+      }, 350);
+    }
+
+    function copyToClipboardSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 4200);
+    }
+
+    /* =========================================================
+       PC VIEW / PHONE VIEW PREVIEW SWITCHER
+       ========================================================= */
+    function setViewportMode(mode) {
+      document.body.classList.remove("force-phone-preview", "force-pc-preview");
+      ["auto", "pc", "phone"].forEach(key => {
+        const btn = document.getElementById(`view-btn-${key}`);
+        if (key === mode) {
+          btn.className = "px-3 py-1.5 rounded-full font-bold bg-ocean-primary text-white transition flex items-center gap-1 cursor-pointer";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-full font-bold text-white/80 hover:text-white transition flex items-center gap-1 cursor-pointer";
+        }
+      });
+      if (mode === "phone") document.body.classList.add("force-phone-preview");
+      if (mode === "pc") document.body.classList.add("force-pc-preview");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", initPage);
+  </script>
+</body>
+</html>
